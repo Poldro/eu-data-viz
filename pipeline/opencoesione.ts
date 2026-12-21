@@ -13,6 +13,12 @@ const MAX_RETRIES = 3;
 const TIMEOUT_MS = 45_000;
 const RETRY_PAUSE_MS = 30_000;
 
+/**
+ * La fonte rifiuta l'accesso (401/403) o non risponde affatto: non dice nulla sulla qualità dei dati,
+ * quindi chi chiama può ripiegare sull'ultima estrazione valida. Gli errori di validazione restano Error.
+ */
+export class SourceUnavailableError extends Error {}
+
 /** "4363566537,13" → 4363566537.13; valori vuoti o non numerici → 0. */
 export function parseAmount(raw: unknown): number {
   if (typeof raw === 'number') return Number.isFinite(raw) ? raw : 0;
@@ -73,10 +79,11 @@ async function get(path: string, params: Record<string, string>): Promise<unknow
       await sleep((Number(res.headers.get('retry-after')) || RETRY_PAUSE_MS / 1000) * 1000 + 1000);
       continue;
     }
+    if (res.status === 401 || res.status === 403) throw new SourceUnavailableError(`OpenCoesione ${path}: HTTP ${res.status}`);
     if (!res.ok) throw new Error(`OpenCoesione ${path}: HTTP ${res.status}`);
     return res.json();
   }
-  throw new Error(`OpenCoesione ${path}: nessuna risposta dopo ${MAX_RETRIES + 1} tentativi (${lastError})`);
+  throw new SourceUnavailableError(`OpenCoesione ${path}: nessuna risposta dopo ${MAX_RETRIES + 1} tentativi (${lastError})`);
 }
 
 function buckets(group: Record<string, z.infer<typeof Labelled>>): ProjectBucket[] {

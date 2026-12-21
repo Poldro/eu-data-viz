@@ -1,6 +1,8 @@
 /**
  * Scarica i dati dalle fonti ufficiali, li valida e scrive gli aggregati in src/data/.
  * Qualsiasi errore interrompe l'esecuzione: il sito non viene mai costruito su dati parziali.
+ * Unica eccezione: se OpenCoesione blocca l'accesso, i progetti restano quelli dell'estrazione precedente
+ * (dati vecchi ma completi) e le altre fonti si aggiornano comunque.
  *
  *   pnpm data             tutte le fonti
  *   pnpm data --skip-fts       senza il file dei beneficiari
@@ -18,7 +20,8 @@ import { eurostatUrl, fetchEurostat } from './eurostat';
 import { aggregateFts, FtsRow } from './fts';
 import { buildHistoric, QUERY_REGIONAL, QUERY_YEARLY, RawRegional, RawYearly } from './historic';
 import { aggregateLobby, parseRecord, registerMeta, splitRecords, type RegisterOrg } from './lobby';
-import { fetchProjects, SITE as OPENCOESIONE_SITE } from './opencoesione';
+import { keepPreviousIfUnavailable } from './fallback';
+import { fetchProjects, SITE as OPENCOESIONE_SITE, SourceUnavailableError } from './opencoesione';
 import { fetchGeometry, GEOMETRY_PAGE, POPULATION_DATASET, POPULATION_YEAR, populationByCode, prepareGeometry } from './regions';
 import { buildRrf, DATASET_RECEIVED, DATASET_USES } from './rrf';
 import { datasetUrl, soql } from './socrata';
@@ -142,7 +145,20 @@ async function rrf(): Promise<Meta['sources']> {
   ];
 }
 
-async function projects(): Promise<Meta['sources']> {
+function warn(message: string): void {
+  // In GitHub Actions la riga diventa un avviso visibile nel riepilogo dell'esecuzione.
+  process.stdout.write(process.env.GITHUB_ACTIONS ? `::warning::${message}\n` : `Avviso: ${message}\n`);
+}
+
+function projects(): Promise<Meta['sources']> {
+  return keepPreviousIfUnavailable('OpenCoesione', fetchAndWriteProjects, {
+    previousFile: path.join(OUT_DIR, 'projects.json'),
+    isUnavailable: (error) => error instanceof SourceUnavailableError,
+    warn,
+  });
+}
+
+async function fetchAndWriteProjects(): Promise<Meta['sources']> {
   const data = await fetchProjects({
     cycles: ['2021_2027', '2014_2020'],
     rankedCycles: ['2021_2027'],
