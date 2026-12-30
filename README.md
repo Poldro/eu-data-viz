@@ -68,6 +68,32 @@ Il workflow `.github/workflows/data.yml` lo fa ogni lunedì (o a mano da *Action
 esegue i test, costruisce e fa il commit di `src/data/` solo se i dati sono cambiati. Se una
 fonte non risponde il job fallisce e il sito resta quello di prima.
 
+## Il database
+
+Il futuro assistente non legge i JSON ma un Postgres con pgvector, riempito dagli stessi file.
+
+- `db/schema.sql` — tabelle (`numeri`, `testi`) e viste (`assistente`). I commenti sulle viste sono la
+  descrizione che il modello legge prima di scrivere una query.
+- `db/carica.ts` — porta `src/data/` nelle tabelle, in una sola transazione.
+- `db/utente.ts` — crea `assistente`, l'utente in sola lettura che vede solo le viste.
+- `db/interroga.ts` — esegue una query scritta dal modello: una sola `SELECT`, 3 secondi, 200 righe.
+- `db/verifica.ts` — confronta venti query di riferimento (`eval/query.ts`) con le risposte attese e
+  prova a fare quello che l'assistente non deve poter fare.
+
+```
+export DATABASE_URL=postgres://…             # amministratore
+export ASSISTENTE_PASSWORD=…                 # almeno 24 caratteri
+export ASSISTENTE_DATABASE_URL=postgres://assistente:…   # stesso indirizzo, utente assistente
+
+pnpm db:carica      # crea lo schema se serve, poi carica
+pnpm db:utente      # solo la prima volta, o per cambiare password
+pnpm domande && pnpm db:verifica
+```
+
+Il caricamento gira anche ogni lunedì, in coda a `data.yml`, se la repo ha il segreto `DATABASE_URL`.
+Quando `db/schema.sql` cambia, il caricamento successivo ricrea `numeri` e `assistente`; i documenti in
+`testi` non vengono toccati.
+
 ## Pubblicazione
 
 Il sito è statico (`dist/`). Su Vercel basta collegare la repo: il preset Astro viene
