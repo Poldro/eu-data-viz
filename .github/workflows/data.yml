@@ -44,3 +44,10 @@ jobs:
           git add src/data
           git commit -m "chore: aggiornamento dati $(date -u +%Y-%m-%d)"
           git push
+      # Nello stesso job: i commit fatti con il token di Actions non avviano altri workflow.
+      # Finché il segreto DATABASE_URL non esiste, il passo viene saltato.
+      - name: Aggiorna il database dell'assistente
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        if: env.DATABASE_URL != ''
+        run: pnpm db:carica
