@@ -32,6 +32,8 @@ aggregati da una pipeline e salvati in `src/data/`.
 - `src/lib/` — logica pura condivisa (cubo dei dati, formati, etichette, filtri).
 - `src/components/charts/` — grafici; `src/components/pages/` — un'isola Svelte per sezione.
 - `src/pages/` — le pagine Astro; `/metodo` documenta fonti, definizioni e limiti.
+- `eval/` — trenta domande di prova per il futuro assistente, con le risposte attese calcolate dai dati:
+  `pnpm domande` le rigenera.
 
 ## Fonti
 
@@ -45,7 +47,7 @@ aggregati da una pipeline e salvati in `src/data/`.
 | `lobby` | Registro per la trasparenza (estrazione XML completa) | `lobby.json` |
 
 I tassi di errore della Corte dei conti europea (`src/lib/audit.ts`) escono una volta l'anno in PDF
-e vanno aggiornati a mano.
+e vanno aggiornati a mano, insieme agli anni citati nella pagina `/metodo`.
 
 L'elenco degli atti legislativi che la sezione Lobby cerca tra i dossier dichiarati (`src/lib/acts.ts`)
 è curato a mano: numero CELEX e data vanno verificati su EUR-Lex quando se ne aggiunge uno.
