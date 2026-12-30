@@ -20,6 +20,7 @@ export const AUDIT_YEARS: readonly AuditYear[] = [
   { year: 2022, overall: 4.2, cohesion: 6.4 },
   { year: 2023, overall: 5.6, cohesion: 9.3 },
   { year: 2024, overall: 3.6, cohesion: 5.7 },
+  { year: 2025, overall: 3.8, cohesion: 6.6 },
 ];
 
 /** Sopra questa soglia la Corte considera l'errore "rilevante". */

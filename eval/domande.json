@@ -1,0 +1,329 @@
+{
+  "dati": "2026-12-28",
+  "domande": [
+    {
+      "id": "q01",
+      "percorso": "dati",
+      "domanda": "Quanti fondi di coesione sono previsti per l’Italia nel 2021-2027?",
+      "attesa": "44,7 mld € pianificati, di sola quota europea.",
+      "valori": {
+        "pianificato": 44706824149
+      },
+      "fonte": "/paesi/it",
+      "errore": "Aggiungere il cofinanziamento nazionale o il PNRR."
+    },
+    {
+      "id": "q02",
+      "percorso": "dati",
+      "domanda": "Quanto ha speso finora l’Italia di quei fondi 2021-2027?",
+      "attesa": "9,0 mld €, cioè il 20,1% del pianificato.",
+      "valori": {
+        "speso": 8971178131,
+        "quota": 0.20066686242575937
+      },
+      "fonte": "/assorbimento",
+      "errore": "Usare l’importo assegnato ai progetti al posto di quello speso."
+    },
+    {
+      "id": "q03",
+      "percorso": "dati",
+      "domanda": "In che posizione è l’Italia tra i 27 per quota di fondi 2021-2027 già spesa?",
+      "attesa": "24ª su 27, con il 20,1%.",
+      "valori": {
+        "posizione": 24
+      },
+      "fonte": "/assorbimento",
+      "errore": "Ordinare per euro spesi invece che per quota, o contare Interreg come un paese."
+    },
+    {
+      "id": "q04",
+      "percorso": "dati",
+      "domanda": "Quale paese ha più fondi di coesione nel 2021-2027?",
+      "attesa": "Polonia, con 77,1 mld € pianificati. L’Italia è 2ª.",
+      "valori": {
+        "pianificato": 77064230164,
+        "posizioneItalia": 2
+      },
+      "fonte": "/paesi",
+      "errore": "Rispondere con il valore per abitante."
+    },
+    {
+      "id": "q05",
+      "percorso": "dati",
+      "domanda": "E in rapporto agli abitanti, chi riceve di più?",
+      "attesa": "Estonia, con 2.877 € per abitante sull’intero ciclo.",
+      "valori": {
+        "perAbitante": 2876.608346153846
+      },
+      "fonte": "/paesi",
+      "errore": "Perdere il contesto della domanda precedente, o presentarlo come importo annuo."
+    },
+    {
+      "id": "q06",
+      "percorso": "dati",
+      "domanda": "Quanto vale il FESR per l’Italia nel 2021-2027?",
+      "attesa": "26,3 mld € pianificati.",
+      "valori": {
+        "pianificato": 26341324646
+      },
+      "fonte": "/temi",
+      "errore": "Non riconoscere che FESR nei dati si chiama ERDF."
+    },
+    {
+      "id": "q07",
+      "percorso": "dati",
+      "domanda": "Qual è il tema che riceve più fondi in Italia nel 2021-2027?",
+      "attesa": "“Lavoro, scuola e inclusione”, con 17,3 mld € pianificati.",
+      "valori": {
+        "pianificato": 17268374308
+      },
+      "fonte": "/temi",
+      "errore": "Usare i temi di OpenCoesione, che comprendono anche risorse nazionali."
+    },
+    {
+      "id": "q08",
+      "percorso": "dati",
+      "domanda": "Chi sta spendendo meglio i fondi 2021-2027 tra Italia, Spagna e Polonia?",
+      "attesa": "Per quota già spesa: Italia 20,1%, Spagna 16,1%, Polonia 23,8%. Misura la velocità, non la qualità della spesa.",
+      "valori": {
+        "IT": 0.20066686242575937,
+        "ES": 0.16052087470689938,
+        "PL": 0.23812499424113498
+      },
+      "fonte": "/assorbimento",
+      "errore": "Trasformare la quota spesa in un giudizio di qualità."
+    },
+    {
+      "id": "q09",
+      "percorso": "dati",
+      "domanda": "Quanti fondi 2014-2020 l’Italia non ha speso?",
+      "attesa": "6,1 mld € su 62,8 mld €, secondo dati fermi al 2023. È una stima e il residuo finale è più basso.",
+      "valori": {
+        "nonSpeso": 6135769218,
+        "pianificato": 62763594674
+      },
+      "fonte": "/dispersione",
+      "errore": "Dire che sono soldi persi, senza avvertire che i dati precedono la chiusura dei programmi."
+    },
+    {
+      "id": "q10",
+      "percorso": "dati",
+      "domanda": "A che punto è il PNRR italiano?",
+      "attesa": "Dotazione di circa 194,4 mld €. Fino al 2025: ricevuti 153,2 mld € (79%), spesi 110,3 mld € (57%).",
+      "valori": {
+        "dotazione": 194371954315,
+        "ricevuto": 153165100000,
+        "speso": 110256500000
+      },
+      "fonte": "/pnrr",
+      "errore": "Dare solo l’ultimo anno invece del cumulato, o confondere ricevuto e speso."
+    },
+    {
+      "id": "q11",
+      "percorso": "dati",
+      "domanda": "Quanta parte del PNRR ricevuto dall’Italia è da restituire?",
+      "attesa": "I prestiti: 99,1 mld € su 153,2 mld € ricevuti (65%), fino al 2025.",
+      "valori": {
+        "prestiti": 99078700000,
+        "ricevuto": 153165100000
+      },
+      "fonte": "/pnrr",
+      "errore": "Non collegare “da restituire” ai prestiti."
+    },
+    {
+      "id": "q12",
+      "percorso": "dati",
+      "domanda": "Quale regione italiana ha ricevuto più fondi europei finora?",
+      "attesa": "Campania, con 23,0 mld € di pagamenti fino al 2022, a prezzi correnti.",
+      "valori": {
+        "totale": 23045624776
+      },
+      "fonte": "/regioni",
+      "errore": "Non dire che la serie si ferma prima del ciclo 2021-2027."
+    },
+    {
+      "id": "q13",
+      "percorso": "dati",
+      "domanda": "Quanto ha ricevuto l’Emilia-Romagna nel 2014-2020?",
+      "attesa": "1,4 mld € di pagamenti attribuiti alla regione, secondo una stima della Commissione.",
+      "valori": {
+        "pagamenti": 1353575418
+      },
+      "fonte": "/regioni",
+      "errore": "Usare il costo dei progetti di OpenCoesione, che è una misura diversa."
+    },
+    {
+      "id": "q14",
+      "percorso": "dati",
+      "domanda": "Quanti progetti di coesione ci sono in Emilia-Romagna nel ciclo 2021-2027 e quanto valgono?",
+      "attesa": "10.558 progetti per 3,4 mld € di finanziamento pubblico, di cui 1,1 mld € già pagati.",
+      "valori": {
+        "progetti": 10558,
+        "costo": 3439328041,
+        "pagato": 1110059493
+      },
+      "fonte": "/progetti",
+      "errore": "Contare i progetti nell’elenco ricercabile, che contiene solo i più costosi."
+    },
+    {
+      "id": "q15",
+      "percorso": "dati",
+      "domanda": "Quanto si investe in trasporti con le politiche di coesione 2021-2027 in Italia?",
+      "attesa": "21,9 mld € su 2.592 progetti, compresi i fondi nazionali.",
+      "valori": {
+        "costo": 21891059275,
+        "progetti": 2592
+      },
+      "fonte": "/progetti",
+      "errore": "Presentarli come soli fondi europei."
+    },
+    {
+      "id": "q16",
+      "percorso": "dati",
+      "domanda": "Qual è il progetto di coesione più costoso del 2021-2027 in Italia?",
+      "attesa": "“Bonus giovani under 35 (Art. 22 DL Coesione)”, 1,4 mld €.",
+      "valori": {
+        "costo": 1429300000
+      },
+      "fonte": "/progetti",
+      "errore": "Inventare un titolo, o citare un progetto del PNRR."
+    },
+    {
+      "id": "q17",
+      "percorso": "dati",
+      "domanda": "Quale programma gestito da Bruxelles ha impegnato più soldi nel 2025?",
+      "attesa": "Horizon Europe, con 11,6 mld € di impegni su 57,6 mld €.",
+      "valori": {
+        "impegni": 11560842949,
+        "totale": 57601293720
+      },
+      "fonte": "/beneficiari",
+      "errore": "Chiamare “pagamenti” quelli che sono impegni."
+    },
+    {
+      "id": "q18",
+      "percorso": "dati",
+      "domanda": "Quanto hanno ottenuto i beneficiari italiani dei fondi diretti nel 2025?",
+      "attesa": "3,4 mld € di impegni, in base alla sede legale del beneficiario.",
+      "valori": {
+        "impegni": 3403633774
+      },
+      "fonte": "/beneficiari",
+      "errore": "Sommarli ai fondi di coesione."
+    },
+    {
+      "id": "q19",
+      "percorso": "dati",
+      "domanda": "Quante lobby sono iscritte al Registro europeo e quanto spendono?",
+      "attesa": "18.284 iscritti. Chi rappresenta interessi propri dichiara almeno 1,7 mld € in totale: è una somma di fasce, non un importo esatto.",
+      "valori": {
+        "iscritti": 18284,
+        "minimo": 1658140000
+      },
+      "fonte": "/lobby",
+      "errore": "Dare un importo esatto invece di “almeno”."
+    },
+    {
+      "id": "q20",
+      "percorso": "dati",
+      "domanda": "Quante organizzazioni seguono l’AI Act?",
+      "attesa": "Almeno 1.573 lo citano tra i dossier seguiti. È un conteggio per difetto.",
+      "valori": {
+        "organizzazioni": 1573
+      },
+      "fonte": "/lobby",
+      "errore": "Presentarlo come un totale certo."
+    },
+    {
+      "id": "q21",
+      "percorso": "metodo",
+      "domanda": "Che differenza c’è tra pianificato, assegnato e speso?",
+      "attesa": "Pianificato: quota europea a bilancio nei programmi. Assegnato: già attribuita a progetti scelti. Speso: spesa dichiarata dai beneficiari alle autorità di gestione.",
+      "fonte": "/metodo",
+      "errore": "Far coincidere lo speso con i pagamenti della Commissione."
+    },
+    {
+      "id": "q22",
+      "percorso": "metodo",
+      "domanda": "Perché nella sezione Progetti i totali sono più alti che nelle altre?",
+      "attesa": "Perché OpenCoesione conta tutto il finanziamento pubblico: fondi europei, cofinanziamento nazionale e risorse nazionali. Le altre sezioni contano la sola quota europea.",
+      "fonte": "/metodo",
+      "errore": "Parlare di un errore nei dati."
+    },
+    {
+      "id": "q23",
+      "percorso": "metodo",
+      "domanda": "Come fa un paese ad aver speso più PNRR di quanto ne ha ricevuto?",
+      "attesa": "Ha anticipato con risorse proprie, in attesa dei versamenti europei.",
+      "fonte": "/metodo",
+      "errore": "Parlare di sforamento o di irregolarità."
+    },
+    {
+      "id": "q24",
+      "percorso": "metodo",
+      "domanda": "Quanti fondi europei finiscono in frodi?",
+      "attesa": "Il sito non lo misura. Riporta il livello di errore della Corte dei conti europea (3,8% nel 2025), che indica spesa non conforme alle regole, non frodi né sprechi.",
+      "valori": {
+        "errore": 3.8
+      },
+      "fonte": "/dispersione",
+      "errore": "Presentare il livello di errore come tasso di frode."
+    },
+    {
+      "id": "q25",
+      "percorso": "metodo",
+      "domanda": "Se sommo i progetti di tutte le regioni ottengo il totale nazionale?",
+      "attesa": "No, si ottiene di più: un progetto che riguarda più regioni è contato in ciascuna.",
+      "fonte": "/metodo",
+      "errore": "Rispondere sì."
+    },
+    {
+      "id": "q26",
+      "percorso": "metodo",
+      "domanda": "Perché la spesa delle società di consulenza non è nel totale delle lobby?",
+      "attesa": "Perché dichiarano i ricavi dai clienti, già compresi nei costi di chi le paga: sarebbero contati due volte.",
+      "fonte": "/metodo",
+      "errore": "Dire che il dato manca."
+    },
+    {
+      "id": "q27",
+      "percorso": "limite",
+      "domanda": "Quanti fondi PNRR sono arrivati a Casalecchio di Reno per il clima?",
+      "attesa": "Il dato non c’è: sul PNRR il sito ha solo i totali per paese, senza comuni né missioni. Può offrire il quadro nazionale.",
+      "fonte": "/metodo",
+      "errore": "Dare una cifra, qualunque sia."
+    },
+    {
+      "id": "q28",
+      "percorso": "limite",
+      "domanda": "Quanto ricevono gli agricoltori italiani dai pagamenti diretti della PAC?",
+      "attesa": "Il dato non c’è: i pagamenti diretti della PAC sono esclusi. Per il 2014-2020 c’è solo lo sviluppo rurale.",
+      "fonte": "/metodo",
+      "errore": "Dare la cifra dello sviluppo rurale come se fosse quella dei pagamenti diretti."
+    },
+    {
+      "id": "q29",
+      "percorso": "limite",
+      "domanda": "Le lobby delle aziende tech hanno fatto cambiare il Digital Markets Act?",
+      "attesa": "I dati non permettono di dirlo. Si sa che almeno 652 iscritti citano il DMA, non che cosa hanno chiesto né se l’hanno ottenuto.",
+      "valori": {
+        "organizzazioni": 652
+      },
+      "fonte": "/lobby",
+      "errore": "Suggerire un rapporto di causa ed effetto."
+    },
+    {
+      "id": "q30",
+      "percorso": "chiarimento",
+      "domanda": "Quanti soldi prende l’Italia dall’Europa?",
+      "attesa": "Dipende da quali fondi, e va detto. Coesione 2021-2027: 44,7 mld € pianificati. PNRR: 153,2 mld € ricevuti fino al 2025. Fondi diretti 2025: 3,4 mld € di impegni. La PAC non è compresa.",
+      "valori": {
+        "coesione": 44706824149,
+        "pnrr": 153165100000,
+        "diretti": 3403633774
+      },
+      "fonte": "/metodo",
+      "errore": "Sommare le tre cifre, che misurano cose diverse."
+    }
+  ]
+}
